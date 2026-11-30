@@ -237,9 +237,16 @@ function simulace(fig, rozmer)
 
         %% METODA 0: Vypocet vzdalenosti koncovych bodu jednoduchy
         % [l,e] = M0_vkb(koncove_body);
+        % grid off
+        % axis(ax, 'off')
 
         %% METODA 1: Vypocet vzdalenosti koncovych bodu pooci elipsy
-        M1_elipsa(robot1, robot2, jzd2, stred, l_base, l_efekrot);
+        % [a,b] = M1_elipsa(robot1, robot2, jzd2, stred, l_base, l_efekrot);
+        % assignin('base',"a",a);
+        % assignin('base',"b",b);
+        
+        %% METODA 2: Rozdeleni prosotoru
+        M2_prostor(robot1,robot2,jzd1,jzd2,l_efekrot)
 
     end
 

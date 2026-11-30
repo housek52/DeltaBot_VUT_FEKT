@@ -56,45 +56,45 @@ l_e = plot([0, e(1,1)], [0, e(1,2)], 'k','LineWidth',3);
 % Elipsa Ohnisko v [0,0]
 
 elipsa_S = [l_base*0.75,0];             % stred posunut na kraj konstrukce
-r_min = 65;                     % vzdalenost bodu efektoru k elipse v hlavni ose
+r_min = 100;                     % vzdalenost bodu efektoru k elipse v hlavni ose
 a = r_min + l_base*0.75;
 b = l_base + 40;
-t = pi/2:pi/50:3*pi/2;
+t = 0:pi/50:2*pi;
 elipsa = [elipsa_S(1) + a*cos(t); elipsa_S(2) + b*sin(t)];
 l_el = plot(elipsa(1,:),elipsa(2,:), 'LineWidth',2,'Color','r');
 l_elS = plot(elipsa_S(1),elipsa_S(2),'Color','k','LineStyle','none','LineWidth',2,'Marker','x','MarkerSize',25);
 
 % 1 = (x-m)^2/a^2 + (y-n)^2/b^2
 
-pos = find(abs(elipsa(1,:) - elipsa_S(1)) < 1e-9);
-dx = elipsa(1,pos(2)) - elipsa(1,pos(2)-1);
-dy = elipsa(2,pos(2)) - elipsa(2,pos(2)-1);
-smer = abs(dy/dx);
-offset = elipsa(2,pos(1)) - smer*elipsa(1,pos(1));
-X_k = [elipsa_S(1), elipsa_S(1)+a];
-Y_k = [elipsa(2,pos(1)),0];
-Y_k(2) = smer*X_k(2) + offset;
-
-plot(X_k,Y_k, 'LineWidth',2,'Color','r')
-plot(X_k,-Y_k, 'LineWidth',2,'Color','r')
+% pos = find(abs(elipsa(1,:) - elipsa_S(1)) < 1e-9);
+% dx = elipsa(1,pos(2)) - elipsa(1,pos(2)-1);
+% dy = elipsa(2,pos(2)) - elipsa(2,pos(2)-1);
+% smer = abs(dy/dx);
+% offset = elipsa(2,pos(1)) - smer*elipsa(1,pos(1));
+% X_k = [elipsa_S(1), elipsa_S(1)+a];
+% Y_k = [elipsa(2,pos(1)),0];
+% Y_k(2) = smer*X_k(2) + offset;
+% 
+% plot(X_k,Y_k, 'LineWidth',2,'Color','r')
+% plot(X_k,-Y_k, 'LineWidth',2,'Color','r')
 
 [X,Y] = meshgrid(-300:2:600,-300:2:300);
 p = zeros(size(Y,1),size(X,2));
 for i = 1:size(X,2)
     for j = 1:size(Y,1)
-        if X(1,i)<elipsa_S(1)
+        % if X(1,i)<elipsa_S(1)
             if (X(1,i)-elipsa_S(1))^2/(a^2) + ((Y(j,1)-elipsa_S(2))^2)/(b^2) > 1
                 p(j,i) = true;
             else
                 p(j,i) = false;
             end
-        else 
-            if abs(Y(j,1)) > smer*X(1,i) + offset
-                p(j,i) = true;
-            else
-                p(j,i) = false;
-            end
-        end
+        % else 
+        %     if abs(Y(j,1)) > smer*X(1,i) + offset
+        %         p(j,i) = true;
+        %     else
+        %         p(j,i) = false;
+        %     end
+        % end
     end
 end
 

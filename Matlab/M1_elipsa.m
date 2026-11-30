@@ -1,19 +1,31 @@
-function M1_elipsa(robot1, robot2, jzd2, stred, l_base, l_efektor)
+%==========================================================================
+% Název souboru:   M1_elipsa.m
+% Autor:           Vit Fousek
+% Verze:           1.0
+% Datum:           30.11.2026
+% Popis:
+%   Vytoreni jehlanu s elipsou jako zakladnou. Pokud je druhy koncovy bod 
+%   v prostoru, ktery je elipsou ohranicen, nachazi se v nekorektni pozici.
+%==========================================================================
+
+function [a,b] = M1_elipsa(robot1, robot2, jzd2, stred, l_base, l_efektor)
 %M1_ELIPSA Summary of this function goes here
 %   Detailed explanation goes here
-    elipsa_S = [l_base*0.75,0,0] + robot2;                                  % stred posunut na kraj konstrukce
-    r_min = 65;                                                             % vzdalenost bodu efektoru k elipse v hlavni ose
+    % elipsa_S = [l_base*0.75,0,0] + robot2;                                  % stred posunut na kraj konstrukce
+    r_min = 100;                                                             % vzdalenost bodu efektoru k elipse v hlavni ose
 
     a = r_min + l_base*0.75;                                                % poloosa elipsy v ose x
     b = l_base + 40;                                                        % poloosa elipsy v ose y
+
+    elipsa_S = [b-r_min,0,0] + robot2;
     t = pi/2:pi/50:3*pi/2;                                                  % stupne pro vykresleni polovyny elipsy
 
     elipsa = [elipsa_S(1) + a*cos(t); elipsa_S(2) + b*sin(t);];             % vypocet elipsy v rovine xy
     elipsa(3,:) = ones(size(t))*elipsa_S(3);                                % urceni pozice elipsy v z
 
-    plot3(elipsa(1,:),elipsa(2,:),elipsa(3,:), 'LineWidth',0.5,'Color','r');
+    el_R = plot3(elipsa(1,:),elipsa(2,:),elipsa(3,:), 'LineWidth',0.5,'Color','r');
     plot3(elipsa_S(1),elipsa_S(2),elipsa_S(3),'Color','k','LineStyle','none','Marker','x','MarkerSize',25);     % vykresli stred elipsy
-    view([0,0])     % pohled na rovinu xz
+    % view([0,0])     % pohled na rovinu xz
     % view([0,90])    % pohled na rovinu xy
     % view([90,0])    % pohled na rovinu yz
 
@@ -95,12 +107,12 @@ function M1_elipsa(robot1, robot2, jzd2, stred, l_base, l_efektor)
     % Vykresleni elips v menicim se z
     for c = 1:sz-1
         zp = ones(1,se)*ze(c);
-        elipsa = [elipsa_S(1) + (a+da*jak_moc*c)*cos(t); elipsa_S(2) + (b+db*jak_moc*c)*sin(t);];
-        plot3(elipsa(1,:)+(c*jak_moc*i),elipsa(2,:)+(c*jak_moc*j),zp, 'LineWidth',0.5,'Color','r');
+        elipsa = [elipsa_S(1)+(c*jak_moc*i) + (a+da*jak_moc*c)*cos(t); elipsa_S(2)+(c*jak_moc*j) + (b+db*jak_moc*c)*sin(t);];
+        plot3(elipsa(1,:),elipsa(2,:),zp, 'LineWidth',0.5,'Color','r');
     end
     
     % spojnice teziste jezdcu s koncovym bodem
-    plot3([robot2(1),xT],[robot2(2),yT],[robot2(3),zT],'g');
+    tez = plot3([robot2(1),xT],[robot2(2),yT],[robot2(3),zT],'g');
     
 
 
@@ -111,9 +123,9 @@ function M1_elipsa(robot1, robot2, jzd2, stred, l_base, l_efektor)
     a_v = a+da*dz;
     b_v = b+db*dz;
     elipsa = [elipsa_S(1)+(dz*i) + (a_v)*cos(t); elipsa_S(2)+(dz*j) + (b_v)*sin(t);];
-    plot3(elipsa(1,:),elipsa(2,:),z, 'LineWidth',2,'Color','g');
+    el_z = plot3(elipsa(1,:),elipsa(2,:),z, 'LineWidth',3,'Color',[0,1,1]);
 
-    if ((robot1(1)-elipsa_S(1)+(dz*i))^2/a_v^2 + (robot1(2)-elipsa_S(2)+(dz*j))^2/b_v^2) > 1
+    if ((robot1(1)-(elipsa_S(1)+(dz*i)))^2/a_v^2 + (robot1(2)-(elipsa_S(2)+(dz*j)))^2/b_v^2) > 1
         e = 1;
         barva = [0,0.7,0];
     else
@@ -122,4 +134,7 @@ function M1_elipsa(robot1, robot2, jzd2, stred, l_base, l_efektor)
     end
     title("Pozice robotu " + string(logical(e)),Color=barva)
     plot3([robot1(1),robot2(1)],[robot1(2),robot2(2)],[robot1(3),robot2(3)],'o','Color',barva,'LineWidth',2)
+    lgd = legend([el_R,el_z,tez],{'Omezeni prostoru okolo deltabotu','Elipsa omezení dle výšky prvního koncového bodu', 'Spojnice koncového bodu a těžiště jezdců'});
+    lgd.Location = "southoutside";
+    fontsize(12, "points");
 end

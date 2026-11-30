@@ -51,5 +51,7 @@ function [l,e] = M0_vkb(koncove_body)
 
     % Vykresli spojnici koncovych bodu
     plot3(koncove_body(:,1),koncove_body(:,2),koncove_body(:,3), 'o-','MarkerFaceColor', barvaL, 'MarkerEdgeColor', barvaL, 'Color',barvaL)
-    title(sprintf("Vzdálenost koncových bodů L = %.2f", l),Color=barvaT)
+    ht = title(sprintf("Vzdálenost koncových bodů L = %.2f", l),Color=barvaT);
+    ht.Units = 'normalized';
+    ht.Position(2) = 0.85;
 end
