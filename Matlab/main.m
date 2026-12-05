@@ -15,7 +15,7 @@
 
 clc, clear variables, close all
 
-rozmer = [50,370,50,500,50];    % [offset, rameno, offset od ramena, karbon tyc ,offset k konec bodu]
+rozmer = [50,270,50,500,50];    % [offset, rameno, offset od ramena, karbon tyc ,offset k konec bodu]
 % pos = [-100,0,-400] ;              % [x,y,z]
 % natazeni = [260,260,260];
 % [pos(1),pos(2),pos(3)] = PrimaKinematika(rozmer,natazeni);

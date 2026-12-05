@@ -17,7 +17,7 @@ function M2_prostor(robot1,robot2,jzd1,jzd2,rozmer)
     % Inicializace mapy: 0 = volno, 1 = kolize           prej takle to má být XD(1 = robot 1, 2 = robot 2, 3 = kolize
     mapa = zeros(size(X), 'uint8');
 
-    r_bezp = 50; % poloměr ochranného obalu kolem ramen a efektoru [mm]
+    r_bezp = 30; % poloměr ochranného obalu kolem ramen a efektoru [mm]
     obsazeno_R2 = false(size(X));
     obsazeno_R1 = false(size(X));
 
@@ -106,4 +106,5 @@ function M2_prostor(robot1,robot2,jzd1,jzd2,rozmer)
         barva = [0,0.7,0];
     end
     title("Pozice robotu " + string(logical(e)),Color=barva)
+    fontsize(12, "points");
 end
