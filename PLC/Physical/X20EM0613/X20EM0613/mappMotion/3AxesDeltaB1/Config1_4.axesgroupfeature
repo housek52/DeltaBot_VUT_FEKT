@@ -1,0 +1,16 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<?AutomationStudio FileVersion="4.9"?>
+<Configuration>
+  <Element ID="Feature_Programs1" Type="axesgroupfeature">
+    <Selector ID="Type">
+      <Selector ID="Location" Value="User">
+        <Group ID="UserLocation[1]">
+          <Property ID="FileDevice" Value="PcSim" />
+        </Group>
+      </Selector>
+    </Selector>
+  </Element>
+  <Element ID="Feature_Jogging1" Type="axesgroupfeature">
+    <Selector ID="Type" Value="Jogging" />
+  </Element>
+</Configuration>

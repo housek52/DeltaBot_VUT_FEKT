@@ -4,4 +4,6 @@ VAR
 	W : LREAL;
 	V : LREAL;
 	U : LREAL;
+	DAxis1 : MpDelta3Axis;
+	DPara1 : MpDelta3AxisParType;
 END_VAR
