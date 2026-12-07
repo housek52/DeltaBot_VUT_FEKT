@@ -9,29 +9,29 @@
   </Aliases>
   <Module Name="&lt;Default&gt;">
     <GlobalVariables Name="Global Variables">
-      <Variable Name="DAxis">
-        <Variable Name="Info">
-          <Variable Name="JointAxisPosition" RecursiveEnable="2" />
-        </Variable>
-        <Variable Name="Error" />
-        <Variable Name="MoveActive" />
-        <Variable Name="X" />
-        <Variable Name="Y" />
-        <Variable Name="Z" />
-      </Variable>
       <Variable Name="U" />
       <Variable Name="V" />
       <Variable Name="W" />
-      <Variable Name="DPara">
-        <Variable Name="Position" />
+      <Variable Name="DA1">
+        <Variable Name="Error" />
+        <Variable Name="X" />
+        <Variable Name="Y" />
+        <Variable Name="Z" />
+        <Variable Name="Info">
+          <Variable Name="JointAxisPosition" />
+        </Variable>
+        <Variable Name="MoveActive" />
       </Variable>
+      <Variable Name="DA2" />
+      <Variable Name="DP1" />
+      <Variable Name="DP2" />
+      <Variable Name="err" />
+      <Variable Name="run" />
     </GlobalVariables>
     <Task Name="Program">
+      <Variable Name="home" />
       <Variable Name="Program" />
       <Variable Name="select" />
-      <Variable Name="run" />
-      <Variable Name="err" />
-      <Variable Name="home" />
     </Task>
   </Module>
 </OpcUaSource>

@@ -2,6 +2,8 @@
 <?AutomationStudio FileVersion="4.9"?>
 <SwConfiguration CpuAddress="" xmlns="http://br-automation.co.at/AS/SwConfiguration">
   <TaskClass Name="Cyclic#1">
+    <Task Name="Delta2" Source="Delta2.prg" Memory="UserROM" Language="IEC" Debugging="true" />
+    <Task Name="Delta1" Source="Delta1.prg" Memory="UserROM" Language="IEC" Debugging="true" />
     <Task Name="Program" Source="Program.prg" Memory="UserROM" Language="IEC" Debugging="true" />
   </TaskClass>
   <TaskClass Name="Cyclic#2" />
@@ -44,6 +46,11 @@
     <BinaryObject Name="ashwd" Source="" Memory="SystemROM" Language="Binary" />
     <BinaryObject Name="User" Source="" Memory="UserROM" Language="Binary" />
     <BinaryObject Name="arconfig" Source="" Memory="SystemROM" Language="Binary" />
+    <BinaryObject Name="Config1_5" Source="" Memory="UserROM" Language="Binary" />
+    <BinaryObject Name="Config1_2" Source="" Memory="UserROM" Language="Binary" />
+    <BinaryObject Name="Config1_1" Source="" Memory="UserROM" Language="Binary" />
+    <BinaryObject Name="Config1_3" Source="" Memory="UserROM" Language="Binary" />
+    <BinaryObject Name="Config1_4" Source="" Memory="UserROM" Language="Binary" />
   </Binaries>
   <Libraries>
     <LibraryObject Name="CoTrace" Source="Libraries.CoTrace.lby" Memory="UserROM" Language="Binary" Debugging="true" />

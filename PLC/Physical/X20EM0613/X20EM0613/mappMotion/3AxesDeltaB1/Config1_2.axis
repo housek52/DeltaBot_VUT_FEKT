@@ -1,7 +1,7 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <?AutomationStudio FileVersion="4.9"?>
 <Configuration>
-  <Element ID="gAxisQ1_1" Type="axis">
+  <Element ID="gAxisB1" Type="axis">
     <Selector ID="BaseType" Value="LinearBounded" />
     <Selector ID="MovementLimits">
       <Group ID="Position">
@@ -19,7 +19,7 @@
       </Selector>
     </Selector>
   </Element>
-  <Element ID="gAxisQ2_1" Type="axis">
+  <Element ID="gAxisB2" Type="axis">
     <Selector ID="BaseType" Value="LinearBounded" />
     <Selector ID="MovementLimits">
       <Group ID="Position">
@@ -37,7 +37,7 @@
       </Selector>
     </Selector>
   </Element>
-  <Element ID="gAxisQ3_1" Type="axis">
+  <Element ID="gAxisB3" Type="axis">
     <Selector ID="BaseType" Value="LinearBounded" />
     <Selector ID="MovementLimits">
       <Group ID="Position">
@@ -55,7 +55,7 @@
       </Selector>
     </Selector>
   </Element>
-  <Element ID="gAxisQ4_1" Type="axis">
+  <Element ID="gAxisB4" Type="axis">
     <Selector ID="BaseType" Value="RotaryBounded" />
     <Selector ID="MovementLimits">
       <Selector ID="Velocity">

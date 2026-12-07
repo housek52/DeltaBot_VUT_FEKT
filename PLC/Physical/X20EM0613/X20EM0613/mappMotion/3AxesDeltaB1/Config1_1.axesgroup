@@ -6,13 +6,13 @@
       <Group ID="PhysicalAxes">
         <Group ID="JointAxes">
           <Group ID="JointAxis[1]">
-            <Property ID="AxisRef" Value="gAxisQ1_1" />
+            <Property ID="AxisRef" Value="gAxisB1" />
           </Group>
           <Group ID="JointAxis[2]">
-            <Property ID="AxisRef" Value="gAxisQ2_1" />
+            <Property ID="AxisRef" Value="gAxisB2" />
           </Group>
           <Group ID="JointAxis[3]">
-            <Property ID="AxisRef" Value="gAxisQ3_1" />
+            <Property ID="AxisRef" Value="gAxisB3" />
           </Group>
         </Group>
       </Group>

@@ -4,9 +4,9 @@
   <Element ID="Feature_HomingOrder1" Type="axesgroupfeature">
     <Selector ID="Type" Value="HomingOrder">
       <Group ID="TogetherGroup[1]">
-        <Property ID="AxisRef[1]" Value="gAxisQ1_1" />
-        <Property ID="AxisRef[2]" Value="gAxisQ2_1" />
-        <Property ID="AxisRef[3]" Value="gAxisQ3_1" />
+        <Property ID="AxisRef[1]" Value="gAxisB1" />
+        <Property ID="AxisRef[2]" Value="gAxisB2" />
+        <Property ID="AxisRef[3]" Value="gAxisB3" />
       </Group>
     </Selector>
   </Element>
